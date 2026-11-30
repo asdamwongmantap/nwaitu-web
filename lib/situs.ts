@@ -15,6 +15,8 @@ export const situs = {
   verifikasiGoogle: "",
   // Tautan aplikasi Android. Kosongkan untuk menyembunyikan semua tombol unduh (header, banner beranda, CTA, kaki).
   playStore: "https://play.google.com/store/apps/details?id=com.wongmantap.nawaitu",
+  // Tautan channel YouTube, mis. "https://www.youtube.com/@namachannel". Kosongkan untuk menyembunyikan tombolnya.
+  youtube: "https://www.youtube.com/@nawaitu-ibadah",
 };
 
 // `terbit` (YYYY-MM-DD) opsional: tanggal tampil di artikel dan datePublished di data terstruktur.

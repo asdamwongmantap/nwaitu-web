@@ -218,6 +218,9 @@ footer .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255,
 .kaki { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px 40px; padding-block: 36px 26px; }
 .kaki-merek .logo { color: var(--on-hijau); margin-right: 0; font-size: 1.3rem; }
 .kaki-merek p { margin: 10px 0 0; max-width: 40ch; }
+.kaki-merek .kaki-youtube { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 16px; border-radius: 99px; font-weight: 700; text-decoration: none; color: #fff; background: #e62117; transition: transform .15s, background .15s; }
+.kaki-merek .kaki-youtube:hover { background: #ff3b30; transform: translateY(-1px); }
+.kaki-youtube svg { width: 20px; height: 20px; flex: none; }
 .kaki-tautan { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: flex-end; gap: 8px 22px; }
 footer .kaki-tautan a { color: var(--on-hijau); text-decoration: none; font-weight: 600; }
 footer .kaki-tautan a:hover { color: var(--emas-2); text-decoration: underline; text-underline-offset: 4px; }

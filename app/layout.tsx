@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { Analytics } from '@vercel/analytics/next';
 import { IkonUnduh } from '@/components/Ikon';
+import { IkonYouTube } from '@/components/IkonMerek';
 import Menu from '@/components/Menu';
 import Pwa, { PanelPwa } from '@/components/Pwa';
 import TombolTema from '@/components/TombolTema';
@@ -76,6 +77,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {situs.nama}
               </Link>
               <p>{situs.tagline}. Jadwal shalat, kajian, dan artikel ibadah dalam satu tempat.</p>
+              {situs.youtube && (
+                <a className="kaki-youtube" href={situs.youtube} target="_blank" rel="noopener noreferrer">
+                  <IkonYouTube />
+                  Tonton di YouTube
+                </a>
+              )}
             </div>
             <nav className="kaki-tautan" aria-label="Tautan di kaki halaman">
               <Link href="/jadwal-sholat/">Jadwal Shalat</Link>
