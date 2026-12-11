@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Cta from '@/components/Cta';
+import Komunitas from '@/components/Komunitas';
 import DaftarKajian from '@/components/DaftarKajian';
 import { IkonArtikel, IkonJadwal, IkonKajian, IkonTempat } from '@/components/Ikon';
 import KutipanSlider from '@/components/KutipanSlider';
@@ -98,6 +99,8 @@ export default async function Beranda() {
           <Ubin href="/kajian/" ikon={<IkonKajian />} judul="Kajian" ket="Pemateri, waktu, lokasi, dan tautan sumber." />
           <Ubin href="/artikel/" ikon={<IkonArtikel />} judul="Artikel" ket="Niat, tata cara, dan doa sehari-hari." />
         </section>
+
+        <Komunitas />
 
         {kotaPopuler.length > 0 && (
           <>

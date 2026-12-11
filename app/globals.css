@@ -796,3 +796,31 @@ a.promo-app:hover { background: rgba(255, 255, 255, .14); border-color: rgba(232
 .kutip-ayat figcaption { display: grid; gap: 6px; margin-top: 12px; text-align: center; }
 .kutip-ayat .ka-arti { font-style: italic; line-height: 1.7; color: var(--muted); }
 .kutip-ayat figcaption b { justify-self: center; padding: 3px 12px; border-radius: 99px; font-size: .78rem; letter-spacing: .02em; color: var(--hijau-2); background: var(--mint); }
+
+/* Kartu komunitas WhatsApp */
+.komunitas { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-top: 40px; padding: 32px 36px; border-radius: 26px; color: #fff; background: linear-gradient(135deg, #0b3d2e 0%, #128c4a 70%, #25d366 130%); box-shadow: 0 30px 50px -34px rgba(18, 140, 74, .85); }
+.komunitas::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .1; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='white' stroke-width='1.2'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate%2845 36 36%29'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3C/g%3E%3C/svg%3E"); background-size: 72px 72px; }
+.komunitas-isi { max-width: 560px; }
+.komunitas-lencana { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 99px; background: rgba(255, 255, 255, .16); font-size: .8rem; font-weight: 600; }
+.komunitas-titik { width: 8px; height: 8px; border-radius: 50%; background: #7dffa8; box-shadow: 0 0 0 0 rgba(125, 255, 168, .7); animation: komunitas-denyut 2s infinite; }
+@keyframes komunitas-denyut { 70% { box-shadow: 0 0 0 8px rgba(125, 255, 168, 0); } 100% { box-shadow: 0 0 0 0 rgba(125, 255, 168, 0); } }
+.komunitas h2 { margin: 14px 0 8px; font-size: 1.55rem; line-height: 1.25; color: #fff; }
+.komunitas p { margin: 0; color: rgba(255, 255, 255, .88); }
+.komunitas-manfaat { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.komunitas-manfaat li { background: rgba(255, 255, 255, .14); padding: 2px 12px; border-radius: 99px; font-size: .85rem; }
+.komunitas-tombol { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 12px 22px; border-radius: 99px; background: #fff; color: #0b6b35; font-weight: 800; text-decoration: none; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); transition: transform .15s, box-shadow .15s; }
+.komunitas-tombol:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(0, 0, 0, .55); }
+.komunitas-tombol svg { width: 22px; height: 22px; color: #25d366; flex: none; }
+.komunitas-hias { position: relative; width: 150px; height: 150px; display: grid; place-items: center; }
+.komunitas-lingkar { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); }
+.komunitas-lingkar.l1 { inset: 0; }
+.komunitas-lingkar.l2 { inset: 22px; background: rgba(255, 255, 255, .08); }
+.komunitas-wa { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; background: #25d366; transform: rotate(-8deg); box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .55); }
+.komunitas-wa svg { width: 44px; height: 44px; color: #fff; }
+@media (max-width: 720px) {
+  .komunitas { grid-template-columns: 1fr; padding: 24px 20px; border-radius: 20px; margin-top: 32px; }
+  .komunitas h2 { font-size: 1.3rem; }
+  .komunitas-hias, .komunitas-manfaat { display: none; }
+  .komunitas-tombol { display: flex; justify-content: center; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .komunitas-titik { animation: none; } }

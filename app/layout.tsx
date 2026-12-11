@@ -89,6 +89,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/masjid-terdekat/">Masjid & Sekolah</Link>
               <Link href="/kajian/">Kajian</Link>
               <Link href="/artikel/">Artikel</Link>
+              {situs.komunitas && (
+                <a href={situs.komunitas} target="_blank" rel="noopener noreferrer">
+                  Komunitas WhatsApp
+                </a>
+              )}
               {situs.playStore && (
                 <a href={situs.playStore} rel="noopener">
                   Aplikasi Android

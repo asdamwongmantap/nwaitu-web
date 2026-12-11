@@ -17,6 +17,8 @@ export const situs = {
   playStore: "https://play.google.com/store/apps/details?id=com.wongmantap.nawaitu",
   // Tautan channel YouTube, mis. "https://www.youtube.com/@namachannel". Kosongkan untuk menyembunyikan tombolnya.
   youtube: "https://www.youtube.com/@nawaitu-ibadah",
+  // Tautan undangan grup WhatsApp komunitas. Kosongkan untuk menyembunyikan kartu komunitas dan tautannya.
+  komunitas: "https://chat.whatsapp.com/Kkj6W29adBlFU4MyJrTFBH",
 };
 
 // `terbit` (YYYY-MM-DD) opsional: tanggal tampil di artikel dan datePublished di data terstruktur.
