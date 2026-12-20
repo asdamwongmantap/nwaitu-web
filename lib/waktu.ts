@@ -36,20 +36,25 @@ export function tanggalPendek(iso: string) {
   return `${HARI[d.getUTCDay()].slice(0, 3)}, ${d.getUTCDate()} ${BULAN[d.getUTCMonth()].slice(0, 3)}`;
 }
 
-export function tanggalHijriah(iso: string) {
-  try {
-    return new Intl.DateTimeFormat('id-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-      .format(new Date(iso + 'T00:00:00Z'));
-  } catch {
-    return '';
-  }
-}
+// Nama bulan Hijriah ditulis sendiri: nama dari Intl bergantung pada data ICU tiap browser, dan sebagian
+// browser menampilkan nama bulan Masehi (mis. "Juli") untuk kalender Hijriah.
+const BULAN_HIJRIAH = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syaban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'];
 
 const HIJRIAH = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
 function hijriah(iso: string) {
   const p = HIJRIAH.formatToParts(new Date(iso + 'T00:00:00Z'));
   const n = (t: string) => Number(p.find((x) => x.type === t)?.value);
   return { hari: n('day'), bulan: n('month'), tahun: n('year') };
+}
+
+export function tanggalHijriah(iso: string) {
+  try {
+    const h = hijriah(iso);
+    const nama = BULAN_HIJRIAH[h.bulan - 1];
+    return nama && h.hari && h.tahun ? `${h.hari} ${nama} ${h.tahun} H` : '';
+  } catch {
+    return '';
+  }
 }
 
 /**
